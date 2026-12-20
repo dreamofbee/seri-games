@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seri's Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Front page for Seri's games: bright picture-book style, Fredoka letters */
+:root{color-scheme:light dark;--bg:light-dark(#fff4c9,#1d2340);--ink:light-dark(#22303f,#f2f6ff);--card:light-dark(#fff,#2a3157);--pink:#ff6fa8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 48px}
+h1{font-size:clamp(38px,8vw,64px);line-height:1.05;margin:0;text-align:center}
+h1 span{color:var(--pink)}
+.sub{text-align:center;margin:8px 0 28px;font-size:19px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+a.game{display:flex;flex-direction:column;background:var(--card);border-radius:28px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 8px 0 #0002;transition:transform .15s}
+a.game:hover,a.game:focus-visible{transform:translateY(-4px)}
+a.game:focus-visible{outline:4px solid var(--pink);outline-offset:4px}
+.pic{display:block;width:100%;height:auto}
+.txt{padding:16px 22px 22px}
+.txt h2{margin:0 0 4px;font-size:28px;line-height:1.1}
+.txt p{margin:0 0 14px}
+.play{display:inline-block;font-weight:700;font-size:20px;color:#fff;background:var(--pink);border-radius:999px;padding:8px 24px;box-shadow:0 5px 0 #c2407a}
+.g2 .play{background:#9b5de5;box-shadow:0 5px 0 #6a3bb0}
+footer{text-align:center;margin-top:32px;font-size:15px;opacity:.8}
+@media(prefers-reduced-motion:reduce){a.game{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Seri's <span>Games</span> 🎮</h1>
+<p class="sub">Games made up by Seri and built with Claude. Pick one to play!</p>
+<div class="games">
+<a class="game" href="my-skateboard-adventure/index.html">
+<svg class="pic" viewBox="0 0 400 200" role="img" aria-label="Cat the kitty on a pink skateboard">
+<rect width="400" height="200" fill="#bfe6ff"/><circle cx="340" cy="45" r="26" fill="#ffd84a"/>
+<ellipse cx="80" cy="50" rx="42" ry="15" fill="#fff"/><ellipse cx="104" cy="42" rx="26" ry="14" fill="#fff"/>
+<rect y="160" width="400" height="40" fill="#8fd46b"/>
+<rect x="140" y="146" width="130" height="12" rx="6" fill="#ff6fa8"/><circle cx="160" cy="164" r="8" fill="#333"/><circle cx="250" cy="164" r="8" fill="#333"/>
+<path d="M248 112 q40 -10 34 -50" stroke="#26262e" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="282" cy="60" r="6" fill="#fff"/>
+<ellipse cx="205" cy="122" rx="46" ry="26" fill="#26262e"/><ellipse cx="205" cy="128" rx="26" ry="16" fill="#fff"/>
+<polygon points="160,70 168,40 186,62" fill="#26262e"/><polygon points="236,62 254,40 252,72" fill="#26262e"/>
+<ellipse cx="207" cy="80" rx="40" ry="34" fill="#26262e"/><path d="M207 46 a40 34 0 0 1 0 68 z" fill="#fff"/>
+<ellipse cx="193" cy="78" rx="6" ry="8" fill="#5fd36b"/><ellipse cx="221" cy="78" rx="6" ry="8" fill="#5fd36b"/><polygon points="203,92 211,92 207,97" fill="#ff9fc0"/>
+</svg>
+<div class="txt"><h2>🛹 My Skateboard Adventure</h2><p>Help Cat skate through the town, the skate park and loads of worlds to get home to her little girl. Do tricks, collect stars and look after the kittens!</p><span class="play">▶ Play</span></div>
+</a>
+<a class="game g2" href="my-little-friend/index.html">
+<svg class="pic" viewBox="0 0 400 200" role="img" aria-label="Three little friends on a meadow with a golden Friend Halo">
+<rect width="400" height="200" fill="#d8f1ff"/><rect y="160" width="400" height="40" fill="#8fd46b"/>
+<ellipse cx="320" cy="45" rx="40" ry="14" fill="#fff"/><ellipse cx="300" cy="38" rx="24" ry="13" fill="#fff"/>
+<ellipse cx="200" cy="44" rx="34" ry="11" fill="none" stroke="#ffc93c" stroke-width="7"/><circle cx="200" cy="31" r="8" fill="#ff3b3b"/>
+<ellipse cx="90" cy="140" rx="34" ry="24" fill="#26262e"/><ellipse cx="90" cy="146" rx="18" ry="14" fill="#fff"/><ellipse cx="90" cy="102" rx="30" ry="27" fill="#26262e"/><polygon points="64,92 70,64 84,82" fill="#26262e"/><polygon points="96,82 110,64 116,92" fill="#26262e"/><polygon points="86,76 94,76 102,128 78,128" fill="#fff"/><circle cx="78" cy="100" r="6" fill="#f5c542"/><circle cx="102" cy="100" r="6" fill="#f5c542"/>
+<ellipse cx="200" cy="140" rx="34" ry="24" fill="#9d9db3"/><ellipse cx="200" cy="102" rx="30" ry="27" fill="#9d9db3"/><polygon points="174,92 180,64 194,82" fill="#9d9db3"/><polygon points="206,82 220,64 226,92" fill="#9d9db3"/><circle cx="188" cy="100" r="6" fill="#f5c542"/><circle cx="212" cy="100" r="6" fill="#f5c542"/>
+<circle cx="250" cy="120" r="18" fill="none" stroke="#ff5a5a" stroke-width="7"/><circle cx="250" cy="120" r="10" fill="none" stroke="#4aa8ff" stroke-width="6"/>
+<ellipse cx="320" cy="146" rx="28" ry="20" fill="#ffd23f"/><circle cx="320" cy="108" r="26" fill="#ffd9b8"/><circle cx="311" cy="106" r="4" fill="#2b2b2b"/><circle cx="329" cy="106" r="4" fill="#2b2b2b"/><path d="M312 116 q8 7 16 0" stroke="#8a4a3a" stroke-width="3" fill="none"/><polygon points="356,90 364,90 358,102 366,102 352,120 356,106 348,106" fill="#ffd23f"/>
+</svg>
+<div class="txt"><h2>🐾 My Little Friend</h2><p>Choose a starter friend to keep forever. Have picnics and baths, explore for wild friends, have friendly battles and fill your Friend Book!</p><span class="play">▶ Play</span></div>
+</a>
+</div>
+<footer>Every game here was dreamed up by Seri. 💛</footer>
+</div>
+</body>
+</html>

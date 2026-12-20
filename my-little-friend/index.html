@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Little Friend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful picture book, designed by a 7-year-old
+   IDEA: pick one of 3 starter friends and watch them evolve
+   COLOUR and TYPE: meadow green, lilac, sunny yellow; Fredoka rounded letters */
+:root{color-scheme:light dark;--bg:light-dark(#e6f7d9,#17271c);--ink:light-dark(#22303f,#f2f6ff);--frame:light-dark(#9b7fe0,#5d46a3);--pink:#ff6fa8;--card:light-dark(#ffffffcc,#ffffff14)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:18px max(3vw,12px) 40px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:4px 0;text-align:center;text-wrap:balance}
+h1 span{color:var(--pink)}
+.sub{text-align:center;margin:0 0 14px}
+.frame{background:var(--frame);padding:12px;border-radius:24px;box-shadow:0 8px 0 #0003}
+.stage{position:relative;aspect-ratio:2/1;border-radius:14px;overflow:hidden;background:#bfe9ff;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card{background:var(--card);border-radius:20px;padding:14px 22px;margin-top:18px}
+.card h2{margin:0 0 6px;font-size:24px}
+.card ul{margin:0;padding-left:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="margin:0;font-size:15px"><a href="../index.html" style="color:inherit">🏠 All of Seri's games</a></p>
+<h1>My <span>Little</span> Friend 🐾</h1>
+<p class="sub">A game by Seri. Choose your little friend, look after them, and battle together!</p>
+<div class="frame"><div class="stage" id="stage"><canvas id="c"></canvas></div></div>
+<div class="card"><h2>How to play</h2><ul>
+<li>Press <b>▶ Play game</b> to start. There are <b>3 starter friends</b>. Tap one to meet them!</li>
+<li><b>Blackie Whitey</b> is a little cat with dark fur and white fur.</li>
+<li>Tap <b>See how they evolve ✨</b> and Blackie Whitey turns into <b>Jemmel</b>: half cat, half human. Jemmel is a person in a cat onesie, and the onesie can't come off!</li>
+<li>Evolve again and Jemmel turns into <b>Creammaker</b>: still half cat, half human, but with longer whiskers, really sharp paws, and hair that stands up on end!</li>
+<li><b>Rainbow Curl</b> is a cat with a really curly rainbow tail. 🌈 She evolves into <b>Carnita</b>, who stands up on 2 legs, and then into <b>Wheatica</b>, who keeps the rainbow tail but gets much bigger, with a new look and really sharp claws.</li>
+<li><b>Lily Tito</b> is a baby full of sparks. She evolves into <b>Seri</b>, who is a lot like a 7-year-old child, and then into <b>Oven</b>, all grown up with the biggest sparks!</li>
+<li>Each friend has a <b>type</b>: Blackie Whitey is <b>Dark</b> 🌙, Rainbow Curl is <b>Rainbow</b> 🌈, and Lily Tito is <b>Electric</b> ⚡.</li>
+<li>You can look at all three, but you can only <b>choose one</b> to be your little friend, and they are your friend forever! Tap <b>Choose me! 💛</b>.</li>
+<li>At home, <b>tap any friend</b> to see your friendship bond with them, and give them a 🛁 bath or a 🧺 picnic. A bath makes them happy! They're not your worker, they're your friend, so look after all of them. 💛</li>
+<li>✨ <b>Evolving:</b> you can't make your friend evolve whenever you want. They evolve all by themselves at a surprise moment, after you've done things together!</li>
+<li>🧺 <b>Picnic:</b> tap the food to share it with your friend. Yum!</li>
+<li>🛁 <b>Bath time:</b> tap or rub your friend to wash them with bubbles until they're sparkly clean.</li>
+<li>📖 <b>Friend Book:</b> a little booklet with a page for every friend family. Friends you've seen show up, and your friends show all 3 evolutions. Use ◀ ▶ to turn the pages.</li>
+<li>More wild friends to find: <b>Toastle</b> ☀️, <b>Pebblet</b> ⛰️, <b>Frostkit</b> ❄️, <b>Wiggleaf</b> 🍃, <b>Jellybop</b> 🍬 and <b>Kikit</b> 🌱 (Grass type), who evolves into Kikiswish and then Seri's <b>Kiki Cobra</b>: not really a cobra, but a stripy cat who stands on 2 legs!</li>
+<li>💔 The bigger your bond, the harder it is to break. If a friend you found on Explore gets down to 0 bond hearts, they go back to the meadow, and you have to make friends with them again.</li>
+<li>💛 <b>My friends:</b> see all your friends (press ▼ to see more of them), with each one's friendship bond and how far they've evolved.</li>
+<li>🌳 <b>Explore:</b> find wild little friends! You might meet the two starter friends you didn't choose, or <b>Puffbun</b> 🌸, <b>Splishy</b> 💧, <b>Glimmermoth</b> 🌈, <b>Snoozlet</b> ⭐ or <b>Fizzcloud</b> ⚡, or Seri's <b>Metatito</b> 🔩, a heavy purple metal cat who rolls along on a little metal stand with wheels so she doesn't topple over! Every family has 3: the unevolved one first, then the first evolution, then the second evolution! Have a 1-on-1 battle with them. If you win, you hold up the <b>Friend Halo</b> 😇, a golden halo with a little red ball on top. It floats above their head to show they're your special friend, and they come and live with you!</li>
+<li>Every friend's card has <b>⚔️ Battle</b> and <b>🌳 Explore</b> buttons too, so any of your friends can battle with you!</li>
+<li>⚔️ <b>Battle:</b> a friendly battle with 3 players, or a 1-on-1 battle with someone you find on Explore. Watch your friend play and call out their moves. Your friend's moves are nice and powerful! Each move wins battle stars, and the first to 10 stars wins. Nobody gets hurt!</li>
+<li>💛 <b>Friendship bond:</b> your friend is your friend, not your worker! Kind words, picnics and baths make your bond stronger. Bossy words make it weaker.</li>
+<li>💛 After every battle you say something nice to your friend. If you win: "Well done, that was an amazing battle!" If you lose: "That was an amazing battle. That was a great game, but we can get stronger together."</li>
+</ul><p style="margin:10px 0 0;font-size:14px">Grown-ups: <button id="reset" style="font:inherit;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;padding:0">start a new game</button> to choose a different friend.</p></div>
+</div>
+<script>
+const W=800,H=400,cv=document.getElementById('c'),cx=cv.getContext('2d');
+// Seri's starter friends. Each has 3 stages: name, words, and how to draw it.
+const FRIENDS=[{n:'Blackie Whitey',ty:'Dark',tc:'#4b4b63',ti:'🌙',stages:[
+ {n:'Blackie Whitey',z:1.7,t:['A little cat with','dark fur and white fur.'],d:s=>bw(s)},
+ {n:'Jemmel',z:1.15,t:['Half cat, half human!','A person in a cat onesie...','that can\'t come off!'],d:s=>kid(s,0)},
+ {n:'Creammaker',z:1.15,t:['Still half cat, half human.','Longer whiskers, really sharp','paws, and hair standing up!'],d:s=>kid(s,1)}]},
+ {n:'Rainbow Curl',ty:'Rainbow',tc:'#e0569b',ti:'🌈',stages:[
+ {n:'Rainbow Curl',z:1.7,t:['A cat with a really','curly rainbow tail!'],d:s=>rc(s)},
+ {n:'Carnita',z:1.15,t:['A bit like Rainbow Curl,','but she stands up','on 2 legs!'],d:s=>up(s,0)},
+ {n:'Wheatica',z:1.15,t:['Still has her rainbow tail!','Much bigger, with a new look','and really sharp claws.'],d:s=>up(s,1)}]},
+ {n:'Lily Tito',ty:'Electric',tc:'#e0a800',ti:'⚡',stages:[
+ {n:'Lily Tito',z:1.6,t:['A little baby','who is full of sparks!'],d:s=>kidE(s,0)},
+ {n:'Seri',z:1.15,t:['A lot like a 7-year-old','child, with zappy','electric powers!'],d:s=>kidE(s,1)},
+ {n:'Oven',z:1.15,t:['All grown up,','with the biggest,','brightest sparks!'],d:s=>kidE(s,2)}]}];
+// Your one chosen friend stays yours forever (saved in this browser)
+// bond = friendship hearts (0-10): kind words, picnics and baths make it stronger; bossy words make it weaker
+// team = the other starters you made friends with later on Explore
+// Wild little friends Claude made up (Seri asked): find them on Explore, battle 1-on-1, and if you win, give them the Friend Halo
+// every family has 3: unevolved, first evolution, second evolution
+function fam(ty,tc,ti,ns,d,ab){return{n:ns[0],ty,tc,ti,ab,wild:1,stages:ns.map((n,l)=>({n,z:1.25,d:s=>d(s*(1+l*.18),l)}))}}
+FRIENDS.push(
+ fam('Flower','#e86aa6','🌸',['Puffbun','Bloombun','Blossomhop'],(s,l)=>puffbun(s,l),'A round pink bunny who grows more and more flowers.'),
+ fam('Water','#3a9ad9','💧',['Splishy','Bubbleflip','Oceanella'],(s,l)=>splishy(s,l),'A splashy friend who loves to blow bubbles.'),
+ fam('Rainbow','#e0569b','🌈',['Glimmermoth','Shimmerwing','Prismaflutter'],(s,l)=>gmoth(s,l),'A fluffy moth whose wings shine every colour.'),
+ fam('Starry','#4b4fa0','⭐',['Snoozlet','Hootnap','Moonwhisper'],(s,l)=>snooz(s,l),'A sleepy owl who wakes up when the stars come out.'),
+ fam('Electric','#e0a800','⚡',['Fizzcloud','Buzzcloud','Stormfluff'],(s,l)=>fizz(s,l),'A little cloud that fizzes with friendly sparks.'),
+ fam('Metal','#7d8597','🔩',['Metatito','Gearpurr','Chromacat'],(s,l)=>metat(s,l),'So heavy she rolls on a little stand with wheels!'),// Metatito is Seri's design
+ fam('Sunny','#f08a24','☀️',['Toastle','Crumpetoo','Sunloafer'],(s,l)=>toast(s,l),'A warm little bread bun who loves sunshine.'),
+ fam('Rock','#8b7d6b','⛰️',['Pebblet','Cobblestomp','Mountaroo'],(s,l)=>pebble(s,l),'A tiny stone with a mossy hat. Strong and kind.'),
+ fam('Snow','#6aa9d8','❄️',['Frostkit','Iceflurry','Blizzarina'],(s,l)=>frost(s,l),'A snowy fox who makes snowflakes when she\'s happy.'),
+ fam('Leaf','#4caf50','🍃',['Wiggleaf','Twiggler','Treehug'],(s,l)=>wiggle(s,l),'A wiggly friend who grows into a huggable tree.'),
+ fam('Sweet','#d65db1','🍬',['Jellybop','Wobblegum','Sprinklequeen'],(s,l)=>jelly(s,l),'A bouncy jelly with a cherry on top.'),
+ fam('Grass','#3f9a3f','🌱',['Kikit','Kikiswish','Kiki Cobra'],(s,l)=>kikiF(s,l),'A stripy grass cat. Not really a cobra!'));// Kiki Cobra is Seri's design
+const sOf=i=>i==mine?myst:tm[i]?tm[i][1]:Math.min(myst,FRIENDS[i].stages.length-1);
+// tm = each team friend's [bond, stage]
+let mine=-1,myst=0,bond=3,team=[],tm={},seen=[];try{seen=JSON.parse(localStorage.getItem('mlf-seen')||'[]');tm=JSON.parse(localStorage.getItem('mlf-tm')||'{}');mine=+(localStorage.getItem('mlf-friend')??-1);myst=+(localStorage.getItem('mlf-stage')??0);bond=+(localStorage.getItem('mlf-bond')??3);team=JSON.parse(localStorage.getItem('mlf-team')||'[]')}catch(e){}
+function save(){try{localStorage.setItem('mlf-friend',mine);localStorage.setItem('mlf-stage',myst);localStorage.setItem('mlf-bond',bond);localStorage.setItem('mlf-team',JSON.stringify(team));localStorage.setItem('mlf-tm',JSON.stringify(tm));localStorage.setItem('mlf-seen',JSON.stringify(seen))}catch(e){}}
+function choose(i){mine=i;myst=0;bond=3;team=[];tm={};save()}
+function join(i){team.push(i);tm[i]=[3,0];save()}
+function teamBond(n){for(const i of team){tm[i]=tm[i]||[3,0];tm[i][0]=Math.max(0,Math.min(10,tm[i][0]+n))}save()}
+function addBond(n){bond=Math.max(0,Math.min(10,bond+n));save()}
+function hearts(x,y,sz=20,b=bond){T('Friendship bond',x,y-sz,sz*.8,'#e0569b');for(let i=0;i<10;i++)T(i<b?'💛':'🤍',x+(i-4.5)*sz*1.25,y+4,sz)}
+let mode='title',fr=0,st=0,t=0,evo=0,evoFrom=0,btns=[];
+function resize(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(cv.width/W,0,0,cv.height/H,0,0)}
+// little drawing helpers
+function E(x,y,rx,ry,c,a=0){cx.fillStyle=c;cx.beginPath();cx.ellipse(x,y,rx,ry,a,0,7);cx.fill()}
+function P(pts,c){cx.fillStyle=c;cx.beginPath();cx.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)cx.lineTo(pts[i],pts[i+1]);cx.closePath();cx.fill()}
+function L(x1,y1,x2,y2,c,w=3){cx.strokeStyle=c;cx.lineWidth=w;cx.lineCap='round';cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke()}
+function R(x,y,w,h,r,c){cx.fillStyle=c;cx.beginPath();cx.roundRect(x,y,w,h,r);cx.fill()}
+function T(s,x,y,sz,c='#22303f',al='center',wt=700){cx.fillStyle=c;cx.font=`${wt} ${sz}px Fredoka,"Comic Sans MS",sans-serif`;cx.textAlign=al;cx.textBaseline='middle';cx.fillText(s,x,y)}
+const BK='#26262e',WH='#fbfbff',PK='#ff9fc0',EY='#f5c542';
+function tail(x,y,c,tip){cx.strokeStyle=c;cx.lineWidth=12;cx.lineCap='round';cx.beginPath();cx.moveTo(x,y);const w=Math.sin(t*3)*8;cx.bezierCurveTo(x+40,y,x+50+w,y-40,x+30+w,y-70);cx.stroke();if(tip)E(x+30+w,y-70,7,7,tip)}
+function ears(x,y,r,inner){for(const k of[-1,1]){P([x+k*r*.85,y-r*.35,x+k*r*.25,y-r*.85,x+k*r*.95,y-r*1.25],BK);P([x+k*r*.75,y-r*.5,x+k*r*.45,y-r*.8,x+k*r*.85,y-r*1.05],inner)}}
+function catEyes(x,y,g){for(const k of[-1,1]){E(x+k*g,y,8,10,EY);E(x+k*g,y+1,3.5,8,'#1a1a1a');E(x+k*g+2,y-4,2.5,2.5,'#fff')}}
+// Stage 1: Blackie Whitey, a little cat with dark fur and white fur
+function bw(s){cx.save();cx.scale(s,s);const b=Math.sin(t*4)*2;
+ E(0,0,44,8,'#0002');tail(28,-25,BK,WH);
+ E(0,-30,40,30,BK);E(0,-24,24,22,WH);// body + white tummy
+ for(const k of[-1,1])E(k*20,-4,11,7,WH);// white paws
+ cx.translate(0,b);const hy=-78;ears(0,hy,34,PK);E(0,hy,36,32,BK);
+ cx.save();cx.beginPath();cx.ellipse(0,hy,36,32,0,0,7);cx.clip();P([-6,hy-34,6,hy-34,26,hy+40,-26,hy+40],WH);cx.restore();// white blaze down the face
+ catEyes(0,hy-4,15);P([-4,hy+10,4,hy+10,0,hy+15],PK);cx.strokeStyle='#555';cx.lineWidth=2;cx.beginPath();cx.arc(-4,hy+15,4,0,Math.PI);cx.moveTo(8,hy+15);cx.arc(4,hy+15,4,0,Math.PI);cx.stroke();
+ for(const k of[-1,1])for(const j of[-1,1])L(k*14,hy+13+j*3,k*42,hy+10+j*8,'#bbb',1.5);
+ cx.restore()}
+// Rainbow Curl's really curly rainbow tail
+const RB=['#ff5a5a','#ff9f40','#ffd84a','#5fd36b','#4aa8ff','#9b6bff'];
+function rtail(x,y,k=1){const w=Math.sin(t*3)*.15;cx.lineCap='round';let px=x,py=y;
+ for(let i=0;i<=48;i++){const a=i/48*4.6*Math.PI+w,r=k*(34-i*.62),q=i/48;
+  const nx=x+k*14+q*k*16+Math.cos(a+Math.PI)*r*-1,ny=y-k*30-q*k*40+Math.sin(a+Math.PI)*r;
+  if(i){cx.strokeStyle=RB[Math.floor(i/8)%6];cx.lineWidth=k*(11-q*4);cx.beginPath();cx.moveTo(px,py);cx.lineTo(nx,ny);cx.stroke()}px=nx;py=ny}}
+const GR='#9d9db3',GL='#e4e3f0';
+function catHead(hy,r,big){for(const k of[-1,1]){P([k*r*.85,hy-r*.35,k*r*.25,hy-r*.85,k*r*.95,hy-r*1.25],GR);P([k*r*.75,hy-r*.5,k*r*.45,hy-r*.8,k*r*.85,hy-r*1.05],PK)}
+ E(0,hy,r*1.06,r*.94,GR);E(0,hy+r*.35,r*.6,r*.42,GL);catEyes(0,hy-r*.12,r*.44);P([-4,hy+r*.3,4,hy+r*.3,0,hy+r*.3+5],PK);
+ cx.strokeStyle='#555';cx.lineWidth=2;cx.beginPath();cx.arc(-4,hy+r*.3+5,4,0,Math.PI);cx.moveTo(8,hy+r*.3+5);cx.arc(4,hy+r*.3+5,4,0,Math.PI);cx.stroke();
+ for(const k of[-1,1])for(const j of[-1,1])L(k*r*.4,hy+r*.38+j*3,k*r*(big?1.5:1.25),hy+r*.3+j*8,'#666',1.5)}
+// Stage 1: Rainbow Curl, a cat with a really curly rainbow tail
+function rc(s){cx.save();cx.scale(s,s);const b=Math.sin(t*4)*2;E(0,0,44,8,'#0002');rtail(30,-22);
+ E(0,-30,40,30,GR);E(0,-24,22,20,GL);for(const k of[-1,1])E(k*20,-4,11,7,GL);cx.translate(0,b);catHead(-78,34);cx.restore()}
+// Stages 2 and 3: Carnita stands on 2 legs; Wheatica is much bigger, with stripes and sharp claws
+function up(s,big){cx.save();cx.scale(s*(big?1.32:1),s*(big?1.32:1));const b=Math.sin(t*4)*2,bw2=big?46:34,cl='#f2f4fa';
+ E(0,0,48,8,'#0002');rtail(bw2-6,-60,big?1.15:1);
+ for(const k of[-1,1]){R(k*18-12,-48,24,44,11,GR);E(k*18,-5,15,9,GL);if(big)for(const j of[-1,0,1])P([k*18+j*7-3,-1,k*18+j*7+3,-1,k*18+j*8,9],cl)}// legs, feet, toe claws
+ R(-bw2,-122,bw2*2,82,30,GR);E(0,-78,bw2*.55,30,GL);// body + tummy
+ if(big){for(const y of[-110,-92])for(const k of[-1,1])P([k*bw2,y,k*(bw2-16),y+5,k*bw2,y+10],'#6f6f8a');E(0,-124,bw2*.9,14,'#6f6f8a')}// stripes and big shoulders
+ for(const k of[-1,1]){cx.save();cx.translate(k*(bw2-2),-112);cx.rotate(k*(.3+Math.sin(t*3)*.08));R(-9,0,18,50,9,GR);E(0,52,11,10,GL);
+  if(big)for(const j of[-1,0,1])P([j*6-3,58,j*6+3,58,j*7,74],cl);cx.restore()}// arms, paws, sharp claws
+ cx.translate(0,b);catHead(-158,38,big);cx.restore()}
+// Lily Tito, Seri and Oven: electric friends
+function bolt(x,y,k,c='#ffd23f'){P([x,y-12*k,x+7*k,y-12*k,x+2*k,y-2*k,x+8*k,y-2*k,x-4*k,y+14*k,x-1*k,y+2*k,x-7*k,y+2*k],c)}
+function zaps(r,y,n){for(let i=0;i<n;i++){const a=i/n*6.28+t*1.5,f=(Math.sin(t*9+i*2)+1)/2;if(f>.35){cx.globalAlpha=f;bolt(Math.cos(a)*r,y+Math.sin(a)*r*.6,.8+f*.4);cx.globalAlpha=1}}}
+function face(hy,r){E(0,hy,r,r,'#ffd9b8');for(const k of[-1,1]){E(k*r*.36,hy+2,4,5.5,'#2b2b2b');E(k*r*.36+1.5,hy,1.5,1.5,'#fff');E(k*r*.6,hy+r*.42,6,4,'#ffb3c7')}
+ cx.strokeStyle='#8a4a3a';cx.lineWidth=2.5;cx.beginPath();cx.arc(0,hy+r*.35,6,.2,Math.PI-.2);cx.stroke()}
+function kidE(s,age){cx.save();cx.scale(s*(age==2?1.18:1),s*(age==2?1.18:1));const b=Math.sin(t*4)*2,Y='#ffd23f',YD='#f0b400',HR='#7a4a26';
+ E(0,0,age?46:40,8,'#0002');
+ if(age==0){zaps(60,-55,6);// baby sitting in a sparkly yellow babygro
+  for(const k of[-1,1])E(k*18,-8,14,10,Y);E(0,-30,30,26,Y);bolt(0,-30,1.1,'#fff');for(const k of[-1,1])E(k*30,-34,9,12,Y,k*.5);
+  cx.translate(0,b);face(-78,32);P([-4,-112,4,-112,8,-128,0,-120,-6,-130],HR);cx.restore();return}
+ zaps(age==2?90:75,-100,age==2?9:6);
+ if(age==2){cx.fillStyle='#ffe98a';cx.beginPath();cx.moveTo(-30,-130);cx.lineTo(30,-130);cx.lineTo(44+Math.sin(t*3)*4,-20);cx.lineTo(-44-Math.sin(t*3)*4,-20);cx.fill()}// cape
+ for(const k of[-1,1]){R(k*12-8,-52,16,48,8,'#5577dd');E(k*12,-5,12,7,'#e04f6a')}// legs + shoes
+ R(-28,-130,56,82,22,Y);bolt(0,-92,1.6,'#fff');// top with a lightning bolt
+ for(const k of[-1,1]){cx.save();cx.translate(k*28,-122);cx.rotate(k*(.4+Math.sin(t*3)*.1));R(-7,0,14,48,7,Y);E(0,50,8,8,'#ffd9b8');cx.restore()}
+ cx.translate(0,b);const hy=-162;
+ if(age==1){for(const k of[-1,1])E(k*34,hy+4,10,16,HR,k*.3);E(0,hy-8,32,26,HR);face(hy,28);R(-26,hy-24,52,12,6,HR);bolt(18,hy-26,.6,Y)}// pigtails + a lightning clip
+ else{for(let i=-3;i<=3;i++)P([i*8-6,hy-18,i*8+6,hy-18,i*11+Math.sin(t*8+i)*2,hy-50],HR);E(0,hy-6,32,26,HR);face(hy,29);R(-27,hy-22,54,12,6,HR)}// hair standing up with electricity
+ cx.restore()}
+// Wild friends' pictures
+function cute(y,g,r=5){for(const k of[-1,1]){E(k*g,y,r,r*1.2,'#2b2b2b');E(k*g+r*.35,y-r*.4,r*.35,r*.35,'#fff');E(k*g*1.55,y+r*2,6,4,'#ff9fc0')}
+ cx.strokeStyle='#6b3a3a';cx.lineWidth=2.2;cx.beginPath();cx.arc(0,y+r*1.6,5,.2,Math.PI-.2);cx.stroke()}
+function puffbun(s,l=0){cx.save();cx.scale(s,s);const b=Math.sin(t*4)*2;E(0,0,42,8,'#0002');cx.translate(0,b);
+ for(const k of[-1,1])E(k*16,-96,10,30,'#ffb3d1',k*.2),E(k*16,-96,5,22,'#ff8fbf',k*.2);// ears
+ E(0,-44,44,42,'#ffb3d1');E(0,-30,26,20,'#ffe3ef');cute(-52,15);
+ const fl=(x,y,k,c)=>{for(let i=0;i<5;i++){const a=i/5*6.28+t;E(x+Math.cos(a)*8*k,y+Math.sin(a)*8*k,6*k,6*k,c)}E(x,y,5*k,5*k,'#ff7a00')};
+ fl(14,-86,1+l*.3,'#ffe14d');if(l){for(const k of[-1,1])E(k*40,-40,12,6,'#7cc95a',k*.6)}if(l>1){fl(-16,-90,.8,'#ff8fbf');fl(0,-98,.8,'#b38cff');for(let i=0;i<3;i++){const q=(t*.4+i/3)%1;E(-50+i*50,-120+q*100,4,3,'#ffc2dc')}}cx.restore()}
+function splishy(s,l=0){cx.save();cx.scale(s,s);const b=Math.sin(t*4)*2;E(0,0,48,8,'#0002');cx.translate(0,b);
+ if(l)P([40,-30,70,-50+Math.sin(t*4)*5,66,-20],'#4fb0f0');for(const k of[-1,1])E(k*42,-12,16+l*4,8+l*2,'#4fb0f0',k*.5);E(0,-36,48,36,'#6ec6ff');E(0,-26,28,20,'#d6f0ff');cute(-46,16);
+ for(let i=0;i<3;i++){const q=(t*.5+i/3)%1,bx=-10+i*12,by=-80-q*50;cx.globalAlpha=1-q;cx.strokeStyle='#9fd3ff';cx.lineWidth=2;cx.beginPath();cx.arc(bx,by,5+i*2,0,7);cx.stroke();cx.globalAlpha=1}
+ if(l)for(let i=-2;i<=2;i++)E(i*9,-74,5,5,'#bfe6ff');if(l>1){for(let i=-2;i<=2;i++)P([i*10-6,-76,i*10+6,-76,i*10,-92-(i%2?0:6)],'#3a9ad9');E(-30,-40,8,6,'#ffd1dc');E(-30,-40,4,3,'#fff')}cx.restore()}
+function gmoth(s,l=0){cx.save();cx.scale(s,s);const f=Math.sin(t*8)*.15;E(0,0,36,7,'#0002');cx.translate(0,-10+Math.sin(t*3)*6);
+ for(const k of[-1,1])for(const[y,r,a]of(l?[[-74,38,-.6],[-50,30,0],[-30,22,.6]]:[[-70,34,-.5],[-40,24,.5]])){cx.save();cx.translate(k*16,y);cx.rotate(k*(a+f));RB.forEach((c,i)=>E(k*r*.6,0,r*(1-i*.14),r*.65*(1-i*.14),c));cx.restore()}
+ E(0,-55,20,36,'#fff1d6');E(0,-86,18,16,'#fff1d6');cute(-86,7,3.5);for(const k of[-1,1]){L(k*6,-100,k*16,-120,'#7a5a3a',2);if(l>1)sparkle(k*16,-122,7,'#ffd84a');else E(k*16,-120,3,3,'#7a5a3a')}if(l>1)for(let i=0;i<5;i++)sparkle(-60+i*30,10-Math.abs(Math.sin(t*2+i))*20,5,RB[i]);cx.restore()}
+function snooz(s,l=0){cx.save();cx.scale(s,s);const b=Math.sin(t*2)*2;E(0,0,40,8,'#0002');for(const k of[-1,1])E(k*12,-4,8,5,'#ffb347');cx.translate(0,b);
+ for(const k of[-1,1])P([k*26,-90,k*36,-112,k*12,-96],'#3b3f7a');E(0,-50,40,48,'#3b3f7a');E(0,-38,26,30,'#5d62a8');
+ for(const[x,y]of[[-10,-40],[8,-28],[2,-50],[-4,-22]])sparkle(x,y,4,'#ffe98a');
+ for(const k of[-1,1]){E(k*15,-70,12,12,'#fff');if(l){E(k*15,-70,6,7,'#2b2b2b');E(k*15+2,-73,2,2,'#fff')}else{cx.strokeStyle='#2b2b2b';cx.lineWidth=2.5;cx.beginPath();cx.arc(k*15,-70,6,.1,Math.PI-.1);cx.stroke()}}// sleepy eyes, awake once evolved
+ if(l){E(0,-30,9,9,'#ffe98a');E(4,-33,8,8,'#5d62a8')}// moon on the tummy
+ P([-5,-60,5,-60,0,-52],'#ffb347');for(const k of[-1,1])E(k*(36+l*10),-46-l*6,10+l*8,22+l*6,'#30346a',k*(.3+l*.3));if(l>1){E(0,-104,12,12,'#ffe98a');E(6,-108,11,11,'#bfe9ff')}cx.restore()}
+function fizz(s,l=0){cx.save();const cc=['#fbfbff','#e3e6f2','#c9cde0'][l];cx.scale(s,s);E(0,0,40,7,'#0002');cx.translate(0,-14+Math.sin(t*2.5)*5);zaps(70,-50,6);
+ bolt(30,-20,1.2);zaps(70,-50,l*3);if(l)bolt(-34,-18,1.1);if(l>1)for(let i=-2;i<=2;i++)bolt(i*14,-96,.7);for(const[x,y,r]of[[-28,-46,24],[28,-46,24],[0,-60,32],[-14,-38,22],[14,-38,22]])E(x,y,r,r*.85,cc);
+ E(0,-44,40,16,cc);cute(-54,13,4.5);cx.restore()}
+// Metatito (Seri's design): a heavy purple metal cat on a little wheeled metal stand so she doesn't topple over
+function metat(s,l=0){cx.save();cx.scale(s,s);const MP='#8a5cc7',ML='#b89be6',ST='#9aa3b5';E(0,0,46,8,'#0002');
+ const rl=t*3;// rolling wheels
+ if(l>1){R(-46,-24,92,22,11,'#5b6273');for(let i=0;i<5;i++){E(-36+i*18,-13,7,7,'#3d4250');L(-36+i*18,-13,-36+i*18+Math.cos(rl)*6,-13+Math.sin(rl)*6,'#9aa3b5',2)}}// tank treads
+ else for(const k of[-1,1]){E(k*26,-12,12,12,'#3d4250');E(k*26,-12,5,5,ST);L(k*26,-12,k*26+Math.cos(rl)*10,-12+Math.sin(rl)*10,'#c9cfdb',2)}
+ R(-40,-34,80,18,8,ST);R(-40,-34,80,5,3,'#d7dce6');// the metal stand
+ if(l)for(const k of[-1,1]){cx.save();cx.translate(k*44,-26);cx.rotate(t*k);for(let i=0;i<8;i++){cx.rotate(.785);R(-3,-12,6,6,1,'#c9cfdb')}E(0,0,9,9,'#c9cfdb');E(0,0,4,4,'#5b6273');cx.restore()}// gears
+ cx.translate(0,Math.sin(t*4)*1.5);tail(26,-50,MP,ML);E(0,-62,36,28,MP);E(-14,-70,10,6,'#ffffff40');E(0,-56,20,16,ML);
+ const hy=-108;for(const k of[-1,1]){P([k*30,hy-12,k*10,hy-30,k*32,hy-40],l?ST:MP);P([k*26,hy-16,k*16,hy-26,k*28,hy-32],'#ffb3e6')}
+ E(0,hy,34,30,MP);E(-14,hy-12,10,6,'#ffffff40');catEyes(0,hy-2,14);P([-4,hy+10,4,hy+10,0,hy+15],'#ffb3e6');
+ for(const k of[-1,1])for(const j of[-1,1])L(k*12,hy+13+j*3,k*40,hy+10+j*8,l?'#c9cfdb':'#d8c8f0',1.5);
+ if(l>1){R(-22,hy-32,44,12,6,'#c9cfdb');sparkle(0,hy-26,6,'#fff')}// shiny chrome helmet band
+ cx.restore()}
+// Five more wild friends Claude made up
+function toast(s,l=0){cx.save();cx.scale(s,s);E(0,0,42,8,'#0002');cx.translate(0,Math.sin(t*4)*2);
+ if(l>1)for(let i=0;i<8;i++){const a=i/8*6.28+t*.5;L(Math.cos(a)*50,-50+Math.sin(a)*50,Math.cos(a)*62,-50+Math.sin(a)*62,'#ffc93c',5)}// sun rays
+ for(const k of[-1,1])E(k*20,-6,10,6,'#c47a2c');R(-40,-82,80,74,30,'#e8a256');R(-34,-76,68,60,26,'#ffd9a0');cute(-46,15);
+ if(l)for(const k of[-1,1])E(k*44,-46,10,8,'#e8a256');if(l){E(0,-88,10,6,'#fff6');E(0,-90,14,4,'#ffe0a0')}if(l>1)E(0,-98,10,10,'#ffc93c');cx.restore()}
+function pebble(s,l=0){cx.save();cx.scale(s,s);E(0,0,46,8,'#0002');cx.translate(0,Math.sin(t*3)*1.5);
+ for(const k of[-1,1])R(k*18-9,-14,18,14,6,'#7b6f60');E(0,-38,44+l*4,34,'#a39787');E(-14,-50,8,5,'#ffffff40');for(const[x,y]of[[18,-26],[-20,-22],[6,-14]])E(x,y,4,3,'#8b7d6b');
+ cute(-40,15);E(0,-66,30,10,'#6cbf59');for(let i=-2;i<=2;i++)E(i*10,-70,6,6,'#7cd16a');// mossy hat
+ if(l)for(const k of[-1,1])P([k*40,-50,k*58,-62,k*48,-38],'#8b7d6b');if(l>1){P([-16,-74,0,-104,16,-74],'#9a8f80');P([-6,-92,0,-104,6,-92],'#fff')}cx.restore()}
+function frost(s,l=0){cx.save();cx.scale(s,s);E(0,0,40,8,'#0002');cx.translate(0,Math.sin(t*4)*2);
+ cx.strokeStyle='#e9f6ff';cx.lineWidth=14+l*4;cx.lineCap='round';cx.beginPath();cx.moveTo(24,-18);cx.quadraticCurveTo(60,-30,50,-70-l*8);cx.stroke();
+ E(0,-30,30,26,'#f4fbff');E(0,-24,16,14,'#d9efff');for(const k of[-1,1])E(k*14,-4,9,6,'#f4fbff');
+ for(const k of[-1,1]){P([k*28,-72,k*12,-84,k*30,-104],'#f4fbff');P([k*24,-78,k*16,-86,k*26,-98],'#bfe3ff')}E(0,-70,30,24,'#f4fbff');cute(-72,12,4.5);P([-4,-62,4,-62,0,-58],'#6aa9d8');
+ const sf=(x,y,r)=>{for(let i=0;i<3;i++){const a=i*1.047+t;L(x-Math.cos(a)*r,y-Math.sin(a)*r,x+Math.cos(a)*r,y+Math.sin(a)*r,'#9fd3ff',2)}};
+ sf(30,-90,6);if(l)sf(-36,-56,7);if(l>1){sf(0,-104,9);for(let i=-1;i<=1;i++)P([i*12-5,-92,i*12+5,-92,i*12,-106],'#bfe3ff')}cx.restore()}
+function wiggle(s,l=0){cx.save();cx.scale(s,s);E(0,0,50,8,'#0002');
+ if(l>1){R(-12,-60,24,60,8,'#9a6b3f');for(const[x,y,r]of[[0,-100,40],[-30,-84,28],[30,-84,28]])E(x,y,r,r*.85,'#6cc96c');cute(-56,12);for(const k of[-1,1])R(k*12-(k>0?0:22),-50,22,8,4,'#9a6b3f');cx.restore();return}// Treehug
+ const n=l?5:4;for(let i=n-1;i>=0;i--)E(-36+i*20,-18-Math.abs(Math.sin(t*4+i))*6,15+(i==n-1?5:0),15+(i==n-1?5:0),i%2?'#8fd46b':'#7cc95a');
+ cx.translate(-36+(n-1)*20,-22-Math.abs(Math.sin(t*4+n-1))*6);cute(-4,9,3.5);E(0,-24,14,6,'#3f9a3f',-.4);L(0,-18,-4,-26,'#3f9a3f',2);if(l)for(const k of[-1,1])E(k*10,-20,4,10,'#3f9a3f',k*.5);cx.restore()}
+function jelly(s,l=0){cx.save();cx.scale(s,s);E(0,0,42,8,'#0002');const sq=1+Math.sin(t*6)*.06;cx.translate(0,0);cx.scale(1/sq,sq);
+ cx.globalAlpha=.9;cx.beginPath();cx.moveTo(-40,0);cx.quadraticCurveTo(-44,-70,0,-72);cx.quadraticCurveTo(44,-70,40,0);cx.closePath();cx.fillStyle='#ff7ccf';cx.fill();cx.globalAlpha=1;
+ E(-16,-50,8,12,'#ffffff70');cute(-36,13);if(l){E(0,-74,30,8,'#fff6fb');for(let i=-3;i<=3;i++)R(i*8-2,-80+(i%2)*4,4,8,2,RB[(i+3)%6])}
+ E(0,-84-(l?6:0),8,8,'#e0213a');L(0,-92-(l?6:0),6,-104-(l?6:0),'#4a8a3a',2);if(l>1){P([-18,-96,-12,-114,-4,-100,0,-118,4,-100,12,-114,18,-96],'#ffd84a')}cx.restore()}
+// Kikit → Kikiswish → Kiki Cobra. Seri designed Kiki Cobra (2nd evolution): not really a cobra, a cat who stands on 2 legs. Claude made up the first two.
+const KG='#e8a838',KL='#fde3a7',KS='#8a5a1e';
+function stripes(x,y,w,n){for(let i=0;i<n;i++)P([x-w,y+i*12,x-w+10,y+i*12+4,x-w,y+i*12+8],KS),P([x+w,y+i*12,x+w-10,y+i*12+4,x+w,y+i*12+8],KS)}
+function stail(x,y,len){cx.lineCap='round';const w=Math.sin(t*3)*8;for(let i=0;i<10;i++){const q=i/10,q2=(i+1)/10;cx.strokeStyle=i%2?KS:KG;cx.lineWidth=12;cx.beginPath();
+ cx.moveTo(x+Math.sin(q*3)*len*.5+q*w,y-q*len);cx.lineTo(x+Math.sin(q2*3)*len*.5+q2*w,y-q2*len);cx.stroke()}}
+function kikiF(s,l=0){if(l>1)return kiki(s);cx.save();cx.scale(s,s);const b=Math.sin(t*4)*2;E(0,0,44,8,'#0002');stail(30,-22,l?90:60);
+ E(0,-30,40,30,KG);E(0,-24,22,20,KL);stripes(0,-50,38,3);for(const k of[-1,1])E(k*20,-4,11,7,KL);cx.translate(0,b);
+ const hy=-78,r=l?36:32;for(const k of[-1,1]){P([k*r*.85,hy-r*.35,k*r*.25,hy-r*.85,k*r*.95,hy-r*1.3],KG);P([k*r*.75,hy-r*.5,k*r*.45,hy-r*.8,k*r*.85,hy-r*1.1],'#ffb3a7')}
+ E(0,hy,r*1.06,r*.94,KG);E(0,hy+r*.35,r*.6,r*.42,KL);for(const k of[-1,1])P([k*8,hy-r*.9,k*4,hy-r*.5,k*12,hy-r*.6],KS);catEyes(0,hy-r*.12,r*.44);P([-4,hy+r*.3,4,hy+r*.3,0,hy+r*.3+5],'#ff8a7a');
+ for(const k of[-1,1])for(const j of[-1,1])L(k*r*.4,hy+r*.38+j*3,k*r*1.3,hy+r*.3+j*8,'#7a5020',1.5);if(l)for(const k of[-1,1])E(k*r*1.05,hy+r*.3,8,12,KL,k*.3);// fluffy cheeks
+ cx.restore()}
+function kiki(s){cx.save();cx.scale(s*.8,s*.8);const MP=KG,ML=KL,ST='#c47a2c',b=Math.sin(t*4)*2;E(0,0,46,8,'#0002');stail(30,-70,110);
+ for(const k of[-1,1]){R(k*18-11,-50,22,46,10,MP);R(k*18-13,-12,26,12,6,ML)}// legs + paws
+ R(-34,-126,68,84,28,MP);E(0,-82,20,28,ML);stripes(0,-120,32,5);
+ for(const k of[-1,1]){cx.save();cx.translate(k*34,-116);cx.rotate(k*(.3+Math.sin(t*3)*.08));R(-9,0,18,48,9,MP);E(0,50,11,10,ML);cx.restore()}// arms + paws
+ cx.translate(0,b);const hy=-160;for(const k of[-1,1]){P([k*32,hy-12,k*10,hy-32,k*34,hy-44],MP);P([k*28,hy-16,k*16,hy-28,k*30,hy-36],'#ffb3a7')}
+ for(const k of[-1,1])P([k*30,hy-20,k*58,hy-4,k*50,hy+26,k*30,hy+20],ST);// a stripy ruff, like a cobra's hood (but she's a cat!)
+ E(0,hy,36,32,MP);E(0,hy+12,22,14,ML);for(const k of[-1,1])P([k*8,hy-30,k*4,hy-16,k*12,hy-18],KS);catEyes(0,hy-2,15);P([-4,hy+11,4,hy+11,0,hy+16],'#ff8a7a');
+ cx.strokeStyle='#7a5020';cx.lineWidth=2;cx.beginPath();cx.arc(-4,hy+16,4,0,Math.PI);cx.moveTo(8,hy+16);cx.arc(4,hy+16,4,0,Math.PI);cx.stroke();
+ for(const k of[-1,1])for(const j of[-1,1])L(k*12,hy+14+j*3,k*44,hy+11+j*8,'#7a5020',1.5);cx.restore()}
+// Stages 2 and 3: half cat, half human. A child in a cat onesie that can't come off.
+function kid(s,big){cx.save();cx.scale(s,s);const b=Math.sin(t*4)*2;
+ E(0,0,48,8,'#0002');tail(24,-70,BK,WH);
+ if(big)for(let i=0;i<5;i++)P([22,-120+i*14,40,-128+i*14,24,-110+i*14],BK);// fur standing up on her back
+ for(const k of[-1,1]){R(k*22-12,-50,24,46,10,BK);E(k*22,-6,15,9,WH)}// legs + white feet
+ R(-36,-125,72,82,28,BK);E(0,-80,22,30,WH);// onesie body + white tummy
+ for(const k of[-1,1]){cx.save();cx.translate(k*36,-115);cx.rotate(k*(.35+Math.sin(t*3)*.08));R(-9,0,18,52,9,BK);E(0,54,11,10,WH);
+  if(big)for(const j of[-1,0,1])P([j*6-3,60,j*6+3,60,j*7,74],'#e8eef7');cx.restore()}// arms, white paw mitts, sharp claws
+ cx.translate(0,b);const hy=-160;ears(0,hy,40,PK);E(0,hy,42,40,BK);// the hood
+ if(big)for(let i=-3;i<=3;i++)P([i*7-5,hy-22,i*7+5,hy-22,i*10,hy-56-Math.abs(i)*-2],'#7a4a26');// hair standing on end
+ E(0,hy+6,29,27,'#ffd9b8');R(-24,hy-20,48,12,6,'#7a4a26');// face + fringe
+ for(const k of[-1,1]){E(k*10,hy+4,4,5.5,'#2b2b2b');E(k*10+1.5,hy+2,1.5,1.5,'#fff');E(k*17,hy+15,6,4,'#ffb3c7')}
+ cx.strokeStyle='#8a4a3a';cx.lineWidth=2.5;cx.beginPath();cx.arc(0,hy+13,7,.2,Math.PI-.2);cx.stroke();E(0,hy+10,3,2.2,PK);
+ const wl=big?58:30;for(const k of[-1,1])for(const j of[-1,1])L(k*12,hy+16+j*3,k*(12+wl),hy+13+j*(big?11:6),big?'#444':'#555',big?2:1.6);// whiskers (longer on Creammaker)
+ cx.restore()}
+function sparkle(x,y,r,c){cx.save();cx.translate(x,y);cx.rotate(t*2);P([0,-r,r*.25,-r*.25,r,0,r*.25,r*.25,0,r,-r*.25,r*.25,-r,0,-r*.25,-r*.25],c);cx.restore()}
+function btn(x,y,w,h,label,f,c='#ff6fa8'){R(x,y+5,w,h,h/2,'#0003');R(x,y,w,h,h/2,c);T(label,x+w/2,y+h/2,h*.45,'#fff');btns.push({x,y,w,h,f})}
+function sky(){const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#bfe9ff');g.addColorStop(1,'#eaf8ff');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ for(const[x,y]of[[120,60],[560,40],[700,90]]){E(x,y,40,16,'#fff');E(x+25,y-8,26,16,'#fff')}
+ R(-20,320,W+40,120,0,'#8fd46b');for(let i=0;i<W;i+=40)E(i+20,322,24,8,'#7cc95a')}
+function badge(f,x,y,sz=16){cx.font=`700 ${sz}px Fredoka,sans-serif`;const s=f.ti+' '+f.ty,w=cx.measureText(s).width+sz*1.4;R(x-w/2,y-sz*.8,w,sz*1.6,sz*.8,f.tc);T(s,x,y,sz,'#fff')}
+// little effects: floating hearts/stars, and speech bubbles
+let fx=[],bub=null,evoMsg=0;
+function pop(x,y,n,c='💛'){for(let i=0;i<n;i++)fx.push({x,y,vx:(Math.random()-.5)*140,vy:-70-Math.random()*90,l:1.3,c})}
+function say(txt,x,y,l=2.2){bub={txt,x,y,l}}
+function wrap(str,x,y,mw,sz,lh,c='#22303f'){cx.font=`700 ${sz}px Fredoka,sans-serif`;const ln=[];let cur='';for(const w of str.split(' ')){const tr=cur?cur+' '+w:w;if(cx.measureText(tr).width>mw&&cur){ln.push(cur);cur=w}else cur=tr}ln.push(cur);ln.forEach((l,i)=>T(l,x,y+(i-(ln.length-1)/2)*lh,sz,c));return ln.length}
+function drawFx(){for(const f of fx){cx.globalAlpha=Math.min(1,f.l);T(f.c,f.x,f.y,24);cx.globalAlpha=1}
+ if(bub){cx.font='700 20px Fredoka,sans-serif';const w=Math.max(90,cx.measureText(bub.txt).width+30),x=Math.min(W-w-10,Math.max(10,bub.x-w/2));R(x,bub.y-22,w,44,22,'#fff');P([bub.x-10,bub.y+18,bub.x+10,bub.y+18,bub.x,bub.y+34],'#fff');T(bub.txt,x+w/2,bub.y,20)}}
+function fig(i,stg,x,y,k=1,flip=0){const S=FRIENDS[i].stages;cx.save();cx.translate(x,y);if(flip)cx.scale(-1,1);S[stg].d(S[stg].z*k);cx.restore()}
+// evolving: glow, flicker between old and new, sparkles
+function evoFig(i,stg,x,y){if(evo<=0)return fig(i,stg,x,y);const p=1-evo/1.6;E(x,y-120,150+Math.sin(t*20)*8,150,'#fff7b080');
+ cx.globalAlpha=.9;fig(i,(Math.floor(p*p*30)%2)?evoFrom:stg,x,y);cx.globalAlpha=1;
+ for(let n=0;n<10;n++){const a=n/10*6.28+t*2,r=120+Math.sin(t*5+n)*20;sparkle(x+Math.cos(a)*r,y-120+Math.sin(a)*r*.8,10,n%2?'#ffd84a':'#fff')}
+ T('✨ Evolving! ✨',x,40,30,'#9b5de5')}
+function back(label,f){R(20,18,label.length*11+40,40,20,'#fff');T(label,40+label.length*5.5,38,20);btns.push({x:20,y:18,w:label.length*11+40,h:40,f})}
+const myName=()=>FRIENDS[mine].stages[myst].n,HELLO=['I love you! 💛','Hee hee!','You\'re my best friend!','Yay! 🎉','Hello! 👋'];
+function drawPick(){T(mine<0?'Choose your starter friend!':'All the starter friends',W/2,40,mine<0?34:30);
+ if(mine>=0)back('🏠 Home',()=>mode='home');
+ for(let i=0;i<3;i++){const x=70+i*235,y=75,f=FRIENDS[i],my=mine==i,pal=team.includes(i),off=mine>=0&&!my&&!pal,hov=off?0:Math.sin(t*3+i)*3;
+  if(my){E(x+95,y+120,125,140,'#fff3a0aa');for(let j=0;j<6;j++)sparkle(x+95+Math.cos(t+j)*112,y+120+Math.sin(t+j)*125,8,'#ffd84a')}
+  R(x,y+6,190,240,24,'#0002');R(x,y-hov,190,240,24,my?'#fffbe0':'#fff');
+  cx.save();cx.translate(x+95,y+185-hov);f.stages[0].d(f.stages[0].z/1.7);cx.restore();
+  badge(f,x+95,y+24-hov,14);T(f.n,x+95,y+215-hov,22);if(off)R(x,y,190,240,24,'#ffffffa8');
+  if(my)T('⭐ My friend ⭐',x+95,y+262,18,'#9b5de5');if(pal)T('💛 Friend',x+95,y+262,18,'#e0569b');
+  btns.push({x,y,w:190,h:240,f:()=>{fr=i;st=0;mode='friend'}})}}
+function drawFriend(){const f=FRIENDS[fr],S=f.stages,cur=S[st];
+ back('◀',()=>mode='pick');evoFig(fr,st,230,330);
+ // name card on the right
+ R(440,40,330,250,24,'#ffffffdd');badge(f,605,66,15);T(evo>0?'...':cur.n,605,104,st==0?32:36,'#9b5de5');
+ if(evo<=0)cur.t.forEach((l,i)=>T(l,605,146+i*28,20,'#22303f','center',600));
+ for(let i=0;i<3;i++){const x=545+i*60;E(x,258,22,22,i==st?'#ffd84a':'#eee');cx.save();cx.translate(x,272);S[i].d(S[i].z*.19);cx.restore()}
+ L(570,258,582,258,'#bbb',3);L(630,258,642,258,'#bbb',3);
+ if(evo<=0){if(st<2)btn(480,310,250,56,'See how they evolve ✨',()=>{evoFrom=st;st++;evo=1.6});
+  else btn(480,310,250,56,'Back to the start 🔁',()=>{st=0},'#7aa7ff');
+  if(mine<0)btn(110,342,240,46,'Choose me! 💛',()=>{choose(fr);mode='home';pop(230,180,10);say('Yay! I\'m your friend forever!',230,80,3)},'#ffb703');
+  else if(mine==fr)T('⭐ My friend ⭐',230,365,22,'#9b5de5')}}
+// Home: your friend forever, and things to do together
+// cur = the friend you're looking after right now (picnic, bath, their card). Tap any friend to see their bond.
+let cur=0,fgt=0;// fgt = the friend who explores and battles with you
+const myMoves=()=>MOVES[FRIENDS[fgt].ty].map((m,k)=>[m[0],k?5:3,k?.85:1]);// your friend's moves are always nice and powerful
+const bOf=i=>i==mine?bond:(tm[i]||[3])[0],sc=i=>FRIENDS[i].wild?1.4:1;
+function addB(i,n){if(n<0)n=bOf(i)>=8?-1:bOf(i)>=4?-2:-3;// Seri: the bigger your bond, the harder it is to break
+ if(i==mine)addBond(n);else{tm[i]=tm[i]||[3,0];tm[i][0]=Math.max(0,Math.min(10,tm[i][0]+n));if(tm[i][0]==0){team=team.filter(j=>j!=i);delete tm[i];gone=FRIENDS[i].n}save()}}
+let gone='';// a friend with 0 bond hearts goes back to the meadow, and you have to make friends with them again
+function openCard(i){cur=i;mode='card'}
+function tapTo(i,x,y,w,h){btns.push({x:x-w/2,y:y-h,w,h,f:()=>openCard(i)})}
+function drawCard(){const f=FRIENDS[cur],st2=sOf(cur),b=bOf(cur);back('🏠 Home',()=>mode='home');
+ fig(cur,st2,230,330,f.wild?1.05:1);tapFriend(230,330);
+ R(440,30,330,170,24,'#ffffffdd');T(f.stages[st2].n,605,62,30,'#9b5de5');badge(f,605,96,14);
+ T('Friendship bond',605,124,15,'#e0569b');for(let i=0;i<10;i++)T(i<b?'💛':'🤍',605+(i-4.5)*22,148,17);
+ for(let q=0;q<3;q++){E(565+q*40,178,9,9,q<=st2?'#ffd84a':'#e6e6e6');if(q)L(565+q*40-31,178,565+q*40-9,178,'#ccc',2)}
+ btn(445,218,160,48,'🛁 Bath',()=>{mode='wash';clean=0},'#4aa8ff');btn(620,218,160,48,'🧺 Picnic',()=>{mode='picnic';ate=0},'#ff8fab');
+ btn(445,282,160,48,'⚔️ Battle',()=>{fgt=cur;mode='bset'},'#9b5de5');btn(620,282,160,48,'🌳 Explore',()=>{fgt=cur;startExplore()},'#3fbf6f');
+ T(b>=8?'So happy! 😊':b>=4?'Happy 🙂':'A bit sad. A bath or picnic will help! 💛',230,368,18,'#5d46a3')}
+function tapFriend(x,y,h=200){btns.push({x:x-80,y:y-h,w:160,h,f:()=>{pop(x,y-h*.7,5);say(HELLO[Math.floor(Math.random()*HELLO.length)],x,y-h-20)}})}
+// Your friend evolves by themselves at a surprise moment (Seri: you can't make them evolve whenever you want).
+// Each time you finish a picnic, a bath or a battle there's a chance; it happens when you get home.
+let evoReady=0,teamEvo='';function maybeEvo(){if(myst<2&&Math.random()<.35)evoReady=1;
+ for(const i of team){const t2=tm[i];if(t2&&t2[1]<FRIENDS[i].stages.length-1&&Math.random()<.35){t2[1]++;teamEvo=FRIENDS[i].stages[t2[1]].n}}save()}
+function myBtn(){R(230,18,170,40,20,'#fff');T('💛 My friends',315,38,20);btns.push({x:230,y:18,w:170,h:40,f:()=>mode='mine'})}
+function drawHome(){const f=FRIENDS[mine];myBtn();if(gone){say(gone+' went back to the meadow. Find them on Explore! 💛',400,370,5);gone=''}if(teamEvo&&evo<=0&&!evoReady){say('✨ A friend evolved into '+teamEvo+'!',615,370,4);teamEvo=''}if(evoReady&&evo<=0){evoReady=0;evoFrom=myst;myst++;save();evo=1.6;evoMsg=1}back('📖 Friend Book',()=>{pg=mine;mode='book'});
+ team.slice(0,4).forEach((i,k)=>{const x=[75,385,30,430][k],y=[335,335,360,360][k];fig(i,sOf(i),x,y,.45*sc(i),k%2==0);tapTo(i,x,y,80,110)});if(team.length>4)T('+'+(team.length-4),440,300,18,'#5d46a3');evoFig(mine,myst,230,330);if(evo<=0){tapTo(mine,230,330,150,200);T('My friend '+myName()+' (tap me!)',230,365,22,'#9b5de5')}
+ badge(f,615,30,14);hearts(615,72,18);
+ btn(470,100,290,46,'🧺 Picnic',()=>{cur=mine;mode='picnic';ate=0},'#ff8fab');
+ btn(470,158,290,46,'🛁 Bath time',()=>{cur=mine;mode='wash';clean=0},'#4aa8ff');
+ btn(470,216,290,46,'⚔️ Battle',()=>{fgt=mine;mode='bset'},'#9b5de5');
+ btn(470,274,290,46,'🌳 Explore',()=>{fgt=mine;startExplore()},'#3fbf6f');
+ if(bond==0&&evo<=0)T(myName()+' feels a bit sad. Be kind to grow your bond!',230,392,15,'#5d46a3')}
+// Picnic: tap the food to share it with your friend
+const FOOD=['🍓','🥪','🧁','🍎','🍉','🍪'];let fly=null,ate=0;
+function drawPicnic(){back(cur==mine?'🏠 Home':'◀ Back',()=>mode=cur==mine?'home':'card');T('🧺 Picnic time! Tap the food to share it.',W/2+60,38,24);
+ cx.save();cx.beginPath();cx.moveTo(150,300);cx.lineTo(650,300);cx.lineTo(720,385);cx.lineTo(80,385);cx.closePath();cx.clip();
+ R(0,300,W,90,0,'#ff6b6b');cx.fillStyle='#ffffff88';for(let x=0;x<W;x+=40)cx.fillRect(x,300,20,90);for(let y=300;y<390;y+=30)cx.fillRect(0,y,W,15);cx.restore();
+ R(610,250,90,60,14,'#c98a4b');cx.strokeStyle='#a06a34';cx.lineWidth=6;cx.beginPath();cx.arc(655,252,34,Math.PI,0);cx.stroke();// basket
+ fig(cur,sOf(cur),240,340,.75*sc(cur));tapFriend(240,340,170);
+ FOOD.forEach((c,i)=>{const x=360+i*42,y=330+(i%2)*26;T(c,x,y,34);btns.push({x:x-20,y:y-20,w:40,h:40,f:()=>{if(!fly)fly={c,x,y,p:0}}})});
+ if(fly){const q=fly.p;T(fly.c,fly.x+(240-fly.x)*q,fly.y+(220-fly.y)*q-Math.sin(q*3.14)*80,34)}
+ if(ate>=5)T('What a lovely picnic! Your bond grew 💛',W/2+60,72,22,'#e0569b')}
+// Bath time: tap or rub your friend to wash them with bubbles
+let clean=0,scrub=0;
+function drawWash(){back(cur==mine?'🏠 Home':'◀ Back',()=>mode=cur==mine?'home':'card');T(clean>=12?'✨ Sparkly clean! Your bond grew 💛':'🛁 Bath time! Tap or rub your friend to wash them.',W/2+60,38,22);
+ fig(cur,sOf(cur),400,345,.75*sc(cur));
+ for(let i=0;i<Math.min(clean,12)*2;i++){const bx=400+Math.cos(i*2.4)*(40+i*3),by=255+Math.sin(i*2.4)*45+(myst?-60:0)+Math.sin(t*2+i)*4,r=8+(i%3)*4;E(bx,by,r,r,'#ffffffcc');cx.strokeStyle='#9fd3ff';cx.lineWidth=2;cx.beginPath();cx.arc(bx,by,r,0,7);cx.stroke();E(bx-r*.35,by-r*.35,r*.25,r*.25,'#fff')}// bubbles
+ R(250,290,300,90,30,'#fff');R(250,290,300,18,9,'#dfe8f5');for(const k of[-1,1])R(400+k*120-8,375,16,18,6,'#c7d2e3');// the tub
+ for(let i=0;i<6;i++)E(280+i*48,292,26,14,'#eaf6ff');
+ if(clean>=12)for(let i=0;i<6;i++)sparkle(400+Math.cos(t+i)*130,200+Math.sin(t+i)*90,10,'#ffd84a');
+ btns.push({x:300,y:100,w:200,h:260,f:washTap})}
+function washTap(){clean++;pop(400,230,1,'💧');if(clean==12){addB(cur,1);maybeEvo();pop(400,200,8);say('Ahh, so fresh! I\'m so happy! 💛',400,90,3)}}
+// Explore: meet a friend you didn't choose. You hold the Friend Halo (a golden halo with a little red ball on top,
+// Seri's idea: it shows they're your special friend). Give it to them and it floats above their head.
+let wild=-1,hal=null,won2=0,ex='meet';
+function startExplore(){ex='meet';const left=FRIENDS.map((f,i)=>i).filter(i=>i!=mine&&!team.includes(i));wild=left.length?left[Math.floor(Math.random()*left.length)]:-1;hal=null;won2=0;mode='explore';if(wild>=0&&!seen.includes(wild)){seen.push(wild);save()}}
+function halo(x,y,k=1){cx.strokeStyle='#ffc93c';cx.lineWidth=7*k;cx.beginPath();cx.ellipse(x,y,34*k,11*k,0,0,7);cx.stroke();
+ cx.strokeStyle='#fff3b0';cx.lineWidth=2*k;cx.beginPath();cx.ellipse(x,y-1,34*k,11*k,0,Math.PI*1.1,Math.PI*1.6);cx.stroke();E(x,y-14*k,8*k,8*k,'#ff3b3b');E(x-2.5*k,y-16.5*k,2.5*k,2.5*k,'#ffb3b3')}
+function hand(x,y){E(x,y,30,24,'#ffd9b8');for(let i=0;i<4;i++)R(x-26+i*14,y-40,12,30,6,'#ffd9b8');R(x+16,y-14,26,12,6,'#ffd9b8')}
+function drawExplore(){back('🏠 Home',()=>mode='home');
+ for(const[x,y]of[[700,250],[90,240]]){R(x-10,y,20,80,6,'#9a6b3f');E(x,y-20,55,50,'#5cb85c');E(x-25,y,35,30,'#6cc96c')}// trees
+ fig(fgt,sOf(fgt),190,335,.65*sc(fgt));
+ if(wild<0){T('You\'ve made friends with everyone! 💛',W/2+60,40,24);return}
+ const f=FRIENDS[wild],hx=540,hy=140;
+ T(won2?f.n+' is your special friend now! 😇💛':ex=='meet'?'A wild '+f.n+' appeared!':'You won! Give '+f.n+' the Friend Halo.',W/2+60,40,won2?26:22);badge(f,540,72,14);
+ if(won2)E(hx,hy+110,120,140,'#fff3a080');
+ fig(wild,0,hx,335,.9*(f.wild?1.4:f.stages[0].z/1.7),1);
+ if(won2){halo(hx,hy+Math.sin(t*3)*3);for(let i=0;i<6;i++)sparkle(hx+Math.cos(t+i)*100,hy+110+Math.sin(t+i)*110,9,'#ffd84a');return}
+ if(ex=='meet'){btn(470,90,280,50,'Battle! ⚔️',()=>startWild(wild),'#9b5de5');T('Win the battle, then you can give them the Friend Halo 😇',W/2+60,385,16,'#22303f','center',600);return}
+ hand(360,375); if(hal){const q=Math.min(1,hal.p),bk=hal.back,x=bk?hx+(360-hx)*q:360+(hx-360)*q,y=bk?hy+(330-hy)*q:330+(hy-330)*q-Math.sin(q*3.14)*90;halo(x,y,1+.2*Math.sin(q*3.14))}
+ else{halo(360,330+Math.sin(t*3)*2);btn(470,90,280,50,'Give the Friend Halo 😇',()=>{hal={p:0}},'#ffb703')}}
+// Battle: friendly contests for battle stars. Nobody gets hurt!
+// your friend's moves are nice and powerful; the other friends' moves are smaller
+const MOVES={Dark:[['Starry Night Swish',3,1],['Moonbeam Blast',5,.85]],Rainbow:[['Colour Splash',3,1],['Rainbow Whirlwind',5,.85]],Electric:[['Sparkle Zap',3,1],['Thunder Twinkle',5,.85]],Flower:[['Petal Puff',1,1],['Blossom Breeze',2,.6]],Water:[['Splash',1,1],['Bubble Wave',2,.6]],Starry:[['Twinkle',1,1],['Shooting Star',2,.6]],Metal:[['Clang Clang',1,1],['Shiny Spin',2,.6]],Sunny:[['Warm Glow',1,1],['Sunshine Burst',2,.6]],Rock:[['Pebble Roll',1,1],['Mountain Hug',2,.6]],Snow:[['Snowflake Swirl',1,1],['Frosty Breeze',2,.6]],Leaf:[['Leaf Twirl',1,1],['Big Tree Hug',2,.6]],Sweet:[['Jelly Bounce',1,1],['Sprinkle Shower',2,.6]],Grass:[['Grassy Swish',1,1],['Meadow Pounce',2,.6]]},THEM=[['a little move',1,1],['a big move',2,.6]],GOAL=10;
+let pl=[],tn=0,bt=0,msg='',winner=null,said=0,wildB=-1;
+function startWild(i){wildB=i;pl=[{i:fgt,sc:0,you:1,j:0,x:170},{i,sc:0,j:0,x:600}];tn=0;bt=0;msg='Your turn! Pick a move.';winner=null;mode='battle'}
+function startBattle(n){wildB=-1;const others=[0,1,2,3,4].filter(i=>i!=fgt).slice(0,n-1);pl=[{i:fgt,sc:0,you:1,j:0},...others.map(i=>({i,sc:0,j:0}))];
+ pl.forEach((p,k)=>p.x=k==0?170:n==2?600:[0,500,670][k]);tn=0;bt=0;msg='Your turn! Pick a move.';winner=null;mode='battle'}
+function doMove(p,m){const f=FRIENDS[p.i],nm=f.stages[sOf(p.i)].n,mv=p.you?m[0]:MOVES[f.ty][m==THEM[0]?0:1][0];
+ if(Math.random()<m[2]){p.sc=Math.min(GOAL,p.sc+m[1]);p.j=.5;pop(p.x,180,m[1]+1,f.ti);msg=p.you?`"${nm}, use ${mv}!" +${m[1]} ⭐`:`${nm} used ${mv}! +${m[1]} ⭐`}
+ else msg=`${nm} tried ${mv}... oops, missed! 😅`;
+ if(p.sc>=GOAL){winner=p;bt=1.6}else{tn=(tn+1)%pl.length;bt=1.4}}
+function drawBset(){back('🏠 Home',()=>mode='home');T('⚔️ Friendly battle!',W/2+60,38,26);
+ fig(fgt,sOf(fgt),230,330,.9*sc(fgt));tapFriend(230,330,180);
+ btn(460,110,300,62,'👨‍👩‍👧 3 players',()=>startBattle(3),'#4aa8ff');btn(460,200,300,62,'🌳 1-on-1: find someone',startExplore,'#3fbf6f');
+ T('First to '+GOAL+' battle stars wins!',610,300,20,'#22303f','center',600)}
+function drawBattle(){T(msg,W/2,34,24,'#5d46a3');
+ pl.forEach((p,k)=>{const f=FRIENDS[p.i],j=p.j>0?Math.sin(p.j/.5*3.14)*40:0;if(k==tn&&!winner)E(p.x,334,70,12,'#ffd84a');
+  fig(p.i,sOf(p.i),p.x,330-j,(pl.length==3&&k?.5:.6)*(f.wild?1.4:1),k>0);T((p.you?'⭐ ':'')+f.stages[sOf(p.i)].n,p.x,354,18);
+  R(p.x-60,368,120,16,8,'#ffffffaa');R(p.x-60,368,120*p.sc/GOAL,16,8,'#ffd84a');T(p.sc+' / '+GOAL+' ⭐',p.x,376,13)});
+ if(!winner&&tn==0&&bt<=0){const mv=myMoves();T('Call out a move:',W/2,72,18,'#22303f','center',600);btn(150,90,240,50,mv[0][0],()=>doMove(pl[0],mv[0]),'#ff8fab');btn(410,90,240,50,mv[1][0]+' 💥',()=>doMove(pl[0],mv[1]),'#9b5de5')}}
+// After a battle, say something to your friend. Kind words make your bond stronger (Seri's rule);
+// bossy words, like treating them as a worker, make it weaker. You always need to say the kind words to carry on.
+let bossy=0;
+function drawNice(){if(!winner)return mode='home';const won=winner.you,nm=FRIENDS[winner.i].stages[sOf(winner.i)].n;
+ T(won?'🏆 You won the battle!':nm+' won this time!',W/2,36,30,'#5d46a3');
+ fig(fgt,sOf(fgt),190,330,.85*sc(fgt));hearts(190,375,15,bOf(fgt));
+ if(!said){T('Say something to your friend:',540,74,22,'#22303f','center',600);
+  const line=won?'"Well done, that was an amazing battle!"':'"That was an amazing battle. That was a great game, but we can get stronger together."';
+  R(360,100,360,120,24,'#0002');R(360,95,360,120,24,'#fff');wrap(line,540,155,320,21,28,'#e0569b');
+  btns.push({x:360,y:95,w:360,h:120,f:()=>{said=1;addB(fgt,2);maybeEvo();pop(190,150,10);say(won?'Thank you! You\'re the best! 💛':'Yes! Stronger together! 💪💛',190,60,4)}});
+  if(!bossy){R(390,240,300,60,20,'#eee');wrap(won?'"Good. Now win again, faster!"':'"You lost! You have to do better!"',540,270,280,18,24,'#777');
+   btns.push({x:390,y:240,w:300,h:60,f:()=>{bossy=1;addB(fgt,-3);if(!has(fgt)){said=1;say(FRIENDS[fgt].n+' felt too sad and went back to the meadow. 😢',300,60,4)}else say('Oh... that made me sad. 😢',190,60,3)}})}
+  else T(gone?FRIENDS[fgt].n+' felt too sad and ran off... 😢':'That was bossy. 😢 Try the kind words instead!',540,270,18,'#777','center',600)}
+ else if(wildB>=0){if(won)btn(390,140,300,56,'Give the Friend Halo 😇',()=>{wild=wildB;ex='halo';hal=null;won2=0;mode='explore';if(wild>=0&&!seen.includes(wild)){seen.push(wild);save()}},'#ffb703');else T(nm+' ran off to play. Try again another day!',540,160,20,'#22303f','center',600);btn(390,220,300,56,'🏠 Home',()=>mode='home','#4aa8ff')}
+ else{btn(400,140,280,56,'⚔️ Battle again',()=>startBattle(pl.length),'#9b5de5');btn(400,220,280,56,'🏠 Home',()=>mode='home','#4aa8ff')}}
+// Start screen with the big Play game button
+function drawTitle(){T('My Little Friend',W/2,70,56,'#9b5de5');T('A game by Seri',W/2,118,22,'#22303f','center',600);
+ [0,1,2].forEach(i=>fig(i,0,190+i*210,310,i==2?.6:.62));
+ btn(W/2-130,330,260,58,'▶ Play game',()=>{mode=mine>=0?'home':'pick'},'#ff6fa8')}
+// My friends: everyone's friendship bond and evolution
+let mr=0;// which row of friends is at the top of the My friends page (▲ ▼ buttons)
+function drawMine(){back('🏠 Home',()=>mode='home');T('💛 My friends',W/2+60,38,28,'#9b5de5');
+ const all=[mine,...team],rows=Math.ceil(all.length/4);mr=Math.max(0,Math.min(mr,rows-2));
+ if(rows>2){btn(735,80,52,52,'▲',()=>mr--,mr>0?'#9b5de5':'#c9b8e8');btn(735,250,52,52,'▼',()=>mr++,mr<rows-2?'#9b5de5':'#c9b8e8');T((mr+1)+'-'+Math.min(rows,mr+2)+' / '+rows,761,196,13,'#5d46a3')}
+ all.slice(mr*4,mr*4+8).forEach((i,k)=>{const f=FRIENDS[i],x=14+(k%4)*180,y=72+Math.floor(k/4)*162,st2=sOf(i),b=i==mine?bond:(tm[i]||[3])[0],n=f.stages.length;
+  R(x,y,172,150,18,i==mine?'#fffbe0':'#ffffffe6');btns.push({x,y,w:172,h:150,f:()=>openCard(i)});cx.save();cx.beginPath();cx.roundRect(x,y,172,150,18);cx.clip();fig(i,st2,x+48,y+128,f.wild?.45:.32*(st2?1.25:.85));cx.restore();
+  T(f.stages[st2].n,x+126,y+22,st2==0&&f.n.length>10?14:17);badge(f,x+126,y+46,11);
+  T('Bond',x+126,y+72,12,'#e0569b');R(x+92,y+82,72,12,6,'#f3d6e4');R(x+92,y+82,72*b/10,12,6,'#ff6fa8');T('💛 '+b+' / 10',x+128,y+104,13,'#e0569b');
+  if(n>1)for(let q=0;q<n;q++){E(x+106+q*20,y+128,7,7,q<=st2?'#ffd84a':'#e6e6e6');if(q)L(x+93+q*20,y+128,x+99+q*20,y+128,'#ccc',2)}else T('No evolutions yet',x+128,y+128,11,'#888','center',600)});
+ T(team.length?'Tap a friend to look after them 💛':'Go to 🌳 Explore to find more friends!',W/2+60,team.length>3?392:300,team.length>3?15:20,'#5d46a3')}
+// The Friend Book: a little booklet with a page for every friend family
+let pg=0;const has=i=>i==mine||team.includes(i),met=i=>i<3||has(i)||seen.includes(i);
+function drawBook(){back('🏠 Home',()=>mode=mine>=0?'home':'pick');const f=FRIENDS[pg],ok=met(pg),got=has(pg);
+ R(70,62,660,300,18,'#c98a4b');R(80,70,318,284,12,'#fffaf0');R(402,70,318,284,12,'#fffaf0');L(400,72,400,352,'#e0c9a6',3);// open book
+ T('📖 Friend Book',W/2+60,38,26,'#9b5de5');T((pg+1)+' / '+FRIENDS.length,W/2,382,16,'#5d46a3');
+ if(ok){fig(pg,0,240,290,f.wild?.85:.62);T(f.n,240,100,26,'#9b5de5');badge(f,240,128,13);
+  wrap(f.ab||f.stages[0].t.join(' '),240,322,280,15,19,'#22303f');
+  T(got?'💛 Your friend':'👀 Seen on Explore',560,100,20,got?'#e0569b':'#5d46a3');
+  f.stages.forEach((st,q)=>{const x=455+q*105;R(x-46,130,92,150,14,'#fff');if(got||q==0){fig(pg,q,x,250,(f.wild?.42:.3)*(q?1:1.2));T(st.n,x,268,st.n.length>10?11:13)}else T('?',x,200,50,'#d6cbe8');if(q)T('▶',x-52,200,14,'#c9b8e8')});
+  T('Unevolved → 1st evolution → 2nd evolution',560,305,13,'#888','center',600)}
+ else{T('?',240,210,120,'#d6cbe8');T('Not found yet',240,320,20,'#8b82ad');T('Go 🌳 Explore to find this friend!',560,210,18,'#8b82ad')}
+ btn(10,180,52,52,'◀',()=>pg=(pg+FRIENDS.length-1)%FRIENDS.length,'#9b5de5');btn(738,180,52,52,'▶',()=>pg=(pg+1)%FRIENDS.length,'#9b5de5')}
+const SCR={book:drawBook,card:drawCard,mine:drawMine,explore:drawExplore,title:drawTitle,pick:drawPick,friend:drawFriend,home:drawHome,picnic:drawPicnic,wash:drawWash,bset:drawBset,battle:drawBattle,nice:drawNice};
+let was='';function draw(){if(mode!=was){bub=null;fx=[];fly=null;was=mode}btns=[];sky();SCR[mode]();drawFx()}
+function update(dt){t+=dt;if(evo>0&&(evo=Math.max(0,evo-dt))==0&&evoMsg&&mode=='home'){evoMsg=0;pop(230,150,10,'✨');say('Wow! I evolved into '+myName()+'!',230,80,4)}
+ for(const f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=60*dt;f.l-=dt}fx=fx.filter(f=>f.l>0);if(bub&&(bub.l-=dt)<=0)bub=null;
+ if(hal&&(hal.p+=dt*1.1)>=1){if(hal.back)hal=null;else if(ex=='halo'){hal=null;won2=1;join(wild);pop(540,200,10);say('Yay! Special friends! 😇',540,120,3)}else{hal={p:0,back:1};say('A bit shy... try again!',540,120)}}
+ if(fly&&(fly.p+=dt*1.6)>=1){fly=null;ate++;if(ate==5){addB(cur,1);maybeEvo()}pop(240,200,4);say(['Yum! 😋','Mmm, tasty!','Thank you! 💛'][ate%3],240,110)}
+ if(mode=='battle'){for(const p of pl)p.j=Math.max(0,p.j-dt);if(bt>0&&(bt-=dt)<=0){if(winner){mode='nice';said=0;bossy=0}else if(tn>0){doMove(pl[tn],THEM[Math.random()<.5?0:1])}else msg='Your turn! Pick a move.'}}}
+let last=0;function loop(ts){update(Math.min(.05,(ts-last)/1000||0));last=ts;draw();requestAnimationFrame(loop)}
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+ for(const b of btns)if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h){b.f();break}});
+cv.addEventListener('pointermove',e=>{if(mode!='wash'||!e.buttons)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;if(x>300&&x<500&&y>100&&y<360&&(scrub+=Math.abs(e.movementX)+Math.abs(e.movementY))>60){scrub=0;washTap()}});
+addEventListener('keydown',e=>{if(e.key=='Escape')mode=mine>=0?'home':'pick';if((e.key==' '||e.key=='Enter')&&mode=='friend'&&evo<=0){e.preventDefault();if(st<2){evoFrom=st;st++;evo=1.6}else st=0}});
+document.getElementById('reset').onclick=()=>{choose(-1);mode='pick'};
+addEventListener('resize',resize);resize();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
